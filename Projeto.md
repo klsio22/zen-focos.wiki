@@ -4,9 +4,9 @@
 **Seu Nome Completo**
 
 ## 📋 Descrição do Projeto
-TimeFlow é uma API RESTful para gerenciamento da técnica Pomodoro com foco em tarefas específicas. A aplicação permite criar tasks, iniciar sessões de foco, controlar intervalos e gerar relatórios de produtividade.
+ZenFocos é uma API RESTful para gerenciamento da técnica Pomodoro com foco em tarefas específicas. A aplicação permite criar tasks, iniciar sessões de foco, controlar intervalos e gerar relatórios de produtividade.
 
-**URL em Produção:** `https://timeflow-api.example.com` (substituir pelo link real)
+**URL em Produção:** `https://zenfocos-api.example.com` (substituir pelo link real)
 
 ## 🚀 Como Executar
 
@@ -19,8 +19,8 @@ TimeFlow é uma API RESTful para gerenciamento da técnica Pomodoro com foco em 
 ### Instalação
 ```bash
 # Clonar repositório
-git clone https://github.com/seu-usuario/timeflow-api.git
-cd timeflow-api
+git clone https://github.com/seu-usuario/zenfocos-api.git
+cd zenfocos-api
 
 # Instalar dependências
 npm install
@@ -32,7 +32,7 @@ cp .env.example .env
 ### Configuração do Banco de Dados
 ```bash
 # Criar banco de dados
-createdb timeflow_db
+createdb zenfocos_db
 
 # Executar migrações
 npx prisma migrate dev
@@ -43,7 +43,7 @@ npx prisma db seed
 
 ### Variáveis de Ambiente (.env)
 ```env
-DATABASE_URL="postgresql://user:password@localhost:5432/timeflow_db"
+DATABASE_URL="postgresql://user:password@localhost:5432/zenfocos_db"
 JWT_SECRET="seu-jwt-secret-super-seguro"
 REDIS_URL="redis://localhost:6379"
 PORT=3000
@@ -112,7 +112,7 @@ erDiagram
 
 ## 📚 Documentação da API
 
-**Swagger UI:** `https://timeflow-api.example.com/api/docs`
+**Swagger UI:** `https://zenfocos-api.example.com/api/docs`
 
 Endpoints principais:
 - `POST /api/v1/auth/login` - Autenticação
