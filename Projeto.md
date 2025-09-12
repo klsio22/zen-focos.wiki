@@ -1,4 +1,4 @@
-# 🍅 TimeFlow API - Pomodoro por Task
+# 🍅 ZenFocos API - Pomodoro por Task
 
 ## 👨‍💻 Autor
 **Seu Nome Completo**
