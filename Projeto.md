@@ -127,13 +127,13 @@ Endpoints principais:
 - [x] **ID1**: Ambiente configurado com NestJS e arquitetura modular
 - [x] **ID2**: Lógica de negócio separada em services
 - [x] **ID3**: Injeção de dependência implementada
-- [x] **ID4**: Rotas HTTP com parâmetros corretos
+- [x] **ID4**: Rotas HTTP avec parâmetros corretos
 - [x] **ID5**: Tratamento de erros global
 - [x] **ID6**: DTOs para validação de dados
 - [x] **ID7**: Pipes de validação aplicados
 
 ### RA2 - Persistência com banco relacional
-- [x] **ID8**: Modelagem de dados com ERD
+- [x] **ID8**: Modelagem de dados avec ERD
 - [x] **ID9**: Conexão com PostgreSQL via Prisma
 - [x] **ID10**: Migrações implementadas
 - [x] **ID11**: CRUD completo para Tasks e PomodoroSessions
@@ -206,12 +206,6 @@ sequenceDiagram
     Database-->>API: Dados atualizados
     API-->>Usuário: Pomodoro completado (200)
 ```
-
-### 4. Estatísticas e Relatórios
-- 📈 Pomodoros completos por dia/semana/mês
-- 📊 Tasks concluídas vs. estimadas
-- 🎯 Taxa de conclusão por task
-- ⚡ Produtividade por período do dia
 
 ### 5. Notificações e Lembretes
 - 🔔 Notificação ao término do pomodoro
