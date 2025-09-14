@@ -219,4 +219,4 @@ src/
 └── main.ts
 ```
 
-Esta aplicação fornece uma base sólida para implementação da técnica Pomodoro com tracking detalhado por task, ideal para melhorar a produtividade e o foco no trabalho.
+Esta aplicação fornece uma base para implementação da técnica Pomodoro com tracking detalhado por task, ideal para melhorar a produtividade e o foco no trabalho.
