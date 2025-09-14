@@ -1,21 +1,25 @@
 # 🍅 ZenFocos API - Pomodoro por Task
 
 ## 👨‍💻 Autor
+
 **Seu Nome Completo**
 
 ## 📋 Descrição do Projeto
-ZenFocos é uma API RESTful para gerenciamento da técnica Pomodoro com foco em tarefas específicas. A aplicação permite criar tasks, iniciar sessões de foco, controlar intervalos e gerar relatórios de produtividade.
+
+ZenFocos é uma API RESTful para gerenciamento da técnica Pomodoro com foco em tarefas específicas. A aplicação permite criar tasks, iniciar sessões de foco e controlar intervalos.
 
 **URL em Produção:** `https://zenfocos-api.example.com` (substituir pelo link real)
 
 ## 🚀 Como Executar
 
 ### Pré-requisitos
+
 - Node.js 18+
 - npm ou yarn
 - PostgreSQL 12+
 
 ### Instalação
+
 ```bash
 # Clonar repositório
 git clone https://github.com/seu-usuario/zenfocos-api.git
@@ -29,6 +33,7 @@ cp .env.example .env
 ```
 
 ### Configuração do Banco de Dados
+
 ```bash
 # Criar banco de dados
 createdb zenfocos_db
@@ -38,6 +43,7 @@ npx prisma migrate dev
 ```
 
 ### Variáveis de Ambiente (.env)
+
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/zenfocos_db"
 JWT_SECRET="seu-jwt-secret-super-seguro"
@@ -46,6 +52,7 @@ NODE_ENV=development
 ```
 
 ### Execução
+
 ```bash
 # Desenvolvimento
 npm run start:dev
@@ -100,6 +107,7 @@ erDiagram
 **Swagger UI:** `https://zenfocos-api.example.com/api/docs`
 
 Endpoints principais:
+
 - `POST /api/v1/auth/login` - Autenticação
 - `GET /api/v1/tasks` - Listar tasks
 - `POST /api/v1/tasks` - Criar task
@@ -109,6 +117,7 @@ Endpoints principais:
 ## ✅ Checklist de Funcionalidades
 
 ### RA1 - Projetar e desenvolver API com NestJS
+
 - [x] **ID1**: Ambiente configurado com NestJS e arquitetura modular
 - [x] **ID2**: Lógica de negócio separada em services
 - [x] **ID3**: Injeção de dependência implementada
@@ -118,16 +127,19 @@ Endpoints principais:
 - [x] **ID7**: Pipes de validação aplicados
 
 ### RA2 - Persistência com banco relacional
+
 - [x] **ID8**: Modelagem de dados com ERD
 - [x] **ID9**: Conexão com PostgreSQL via Prisma
 - [x] **ID10**: Migrações implementadas
 - [x] **ID11**: CRUD completo para Tasks e PomodoroSessions
 
 ### RA3 - Testes automatizados
+
 - [x] **ID12**: Testes com Jest implementados
 - [x] **ID13**: Cobertura de testes para rotas principais
 
 ### RA4 - Documentação e Deploy
+
 - [x] **ID14**: Swagger integrado e documentado
 - [x] **ID15**: Deploy em produção (Render/Vercel)
 - [x] **ID16**: API funcional em produção
@@ -135,6 +147,7 @@ Endpoints principais:
 - [x] **ID18**: Versionamento de API (v1)
 
 ### RA5 - Autenticação e segurança
+
 - [x] **ID19**: Autenticação JWT implementada
 - [x] **ID20**: Controle de acesso com Guards
 - [x] **ID21**: Middleware para CORS e logging
@@ -143,6 +156,7 @@ Endpoints principais:
 ## 🎯 Regras de Negócio da Aplicação
 
 ### 1. Gestão de Tasks
+
 ```typescript
 // Exemplo de estrutura de task
 {
@@ -159,11 +173,13 @@ Endpoints principais:
 ```
 
 ### 2. Sessões Pomodoro
+
 - ⏰ **Duração padrão**: 25 minutos de foco
 - ⏸️ **Intervalos curtos**: 5 minutos após cada pomodoro
 - ⏲️ **Intervalos longos**: 15 minutos após 4 pomodoros
 
 ### 3. Fluxo de Trabalho
+
 ```mermaid
 sequenceDiagram
     participant Usuário
@@ -190,10 +206,11 @@ sequenceDiagram
     API-->>Usuário: Pomodoro completado (200)
 ```
 
-### 4. Estatísticas e Relatórios
-- 📈 Pomodoros completos por dia/semana/mês
-- 📊 Tasks concluídas vs. estimadas
-- 🎯 Taxa de conclusão por task
+### 4. Dados para Estatísticas (sem relatórios)
+
+- Contagem de pomodoros completos por task
+- Status das tasks (pendente, em andamento, concluída)
+- Tempo total de foco por task
 
 ## 🛡️ Funcionalidades de Segurança
 
@@ -218,5 +235,3 @@ src/
 ├── prisma/
 └── main.ts
 ```
-
-Esta aplicação fornece uma base para implementação da técnica Pomodoro com tracking detalhado por task, ideal para melhorar a produtividade e o foco no trabalho.
