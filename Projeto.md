@@ -206,7 +206,7 @@ sequenceDiagram
     API-->>Usuário: Pomodoro completado (200)
 ```
 
-### 4. Dados para Estatísticas (sem relatórios)
+### 4. Dados para Estatísticas
 
 - Contagem de pomodoros completos por task
 - Status das tasks (pendente, em andamento, concluída)
