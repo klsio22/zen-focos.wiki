@@ -14,7 +14,6 @@ ZenFocos é uma API RESTful para gerenciamento da técnica Pomodoro com foco em 
 - Node.js 18+
 - npm ou yarn
 - PostgreSQL 12+
-- Redis (opcional para cache)
 
 ### Instalação
 ```bash
@@ -36,16 +35,12 @@ createdb zenfocos_db
 
 # Executar migrações
 npx prisma migrate dev
-
-# Popular dados iniciais (opcional)
-npx prisma db seed
 ```
 
 ### Variáveis de Ambiente (.env)
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/zenfocos_db"
 JWT_SECRET="seu-jwt-secret-super-seguro"
-REDIS_URL="redis://localhost:6379"
 PORT=3000
 NODE_ENV=development
 ```
@@ -67,7 +62,6 @@ erDiagram
     USER ||--o{ TASK : creates
     USER ||--o{ POMODORO_SESSION : completes
     TASK ||--o{ POMODORO_SESSION : has
-    POMODORO_SESSION ||--o{ POMODORO_BREAK : contains
 
     USER {
         string id
@@ -98,15 +92,6 @@ erDiagram
         datetime start_time
         datetime end_time
         string status
-    }
-    
-    POMODORO_BREAK {
-        string id
-        string session_id
-        integer duration
-        datetime start_time
-        datetime end_time
-        string type
     }
 ```
 
@@ -177,7 +162,6 @@ Endpoints principais:
 - ⏰ **Duração padrão**: 25 minutos de foco
 - ⏸️ **Intervalos curtos**: 5 minutos após cada pomodoro
 - ⏲️ **Intervalos longos**: 15 minutos após 4 pomodoros
-- 🔄 **Auto-início**: Opcional para iniciar próximo pomodoro automaticamente
 
 ### 3. Fluxo de Trabalho
 ```mermaid
@@ -200,7 +184,6 @@ sequenceDiagram
         API->>API: Contagem regressiva
     end
 
-    API->>Usuário: Notificação término
     Usuário->>API: POST /pomodoro/complete
     API->>Database: Atualizar sessão e task
     Database-->>API: Dados atualizados
@@ -211,17 +194,10 @@ sequenceDiagram
 - 📈 Pomodoros completos por dia/semana/mês
 - 📊 Tasks concluídas vs. estimadas
 - 🎯 Taxa de conclusão por task
-- ⚡ Produtividade por período do dia
-
-### 5. Notificações e Lembretes
-- 🔔 Notificação ao término do pomodoro
-- ⏰ Lembretes para intervalos
-- 📱 Suporte a webhooks para integrações
 
 ## 🛡️ Funcionalidades de Segurança
 
 - **Autenticação JWT** com refresh tokens
-- **Rate limiting** para prevenir abuso
 - **Validação de dados** em todos os endpoints
 - **CORS** configurado apropriadamente
 - **Hash de senhas** com bcrypt
